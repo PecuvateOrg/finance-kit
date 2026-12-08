@@ -7,7 +7,7 @@ no unmasked numbers); source_line_key unique across all year files; each row sit
 belongs to; every included row's account_code is a code in accounts/account_map.json (the chart is required once
 there are year files — names alone are not codes, 2026-10-19); where balance_after is present on consecutive rows, previous balance + amount = balance.
 Ledger companies (companies whose books are kept in a ledger platform) — posted_index.csv + pending.csv: keys unique, no key in both, amounts 2dp,
-pending rows pass check_row (masked text), pending continues from the index's last day and chains.
+pending rows pass check_row (masked text), each pending line opens from a balance held by an index or pending line in the 7 days before it.
 An account with nothing to check is reported as such, never as PASS.
 """
 import csv, json, sys
@@ -93,16 +93,22 @@ def ledger_files(acc_dir):
                 errs.append("exclude_reason holds an unmasked number")
             problems += [f"{where} {e}" for e in errs]
     # The index is NOT one ordered chain: migrated history is stored by settlement date while Starling's running
-    # balance follows transaction time, and card exports carry no running balance (checked 2026-10-13). bank_sync
-    # relies only on the latest day, so that is what is checked: pending lines must continue from a balance the
-    # index holds in its last few days, and chain among themselves.
-    if pend and idx:
-        last = max(r["txn_date"] for r in idx)
-        recent = {Decimal(r["balance_after"]) for r in idx if r["balance_after"] and r["txn_date"] >= last}
-        first = pend[0]
-        if first["balance_after"] and recent and Decimal(first["balance_after"]) - Decimal(first["amount"]) not in recent:
-            problems.append(f"pending does not continue from the index's last day ({last}): {first['source_line_key']}")
-    problems += chain_breaks(pend)
+    # balance follows transaction time, and card exports carry no running balance (checked 2026-10-13). Held
+    # lines also sit BETWEEN posted ones (a 1p test held while later lines post, 2026-11-18), so pending is not a
+    # chain of its own either. Rule: every pending line with a balance must open from a balance some index or
+    # pending line holds on its own day or the 7 days before (opening = balance - amount).
+    from datetime import date, timedelta
+    known = [(r["txn_date"], Decimal(r["balance_after"])) for r in idx + pend
+             if r["balance_after"] and b._DATE.match(r["txn_date"] or "")]
+    for r in pend:
+        if not (r["balance_after"] and b._DATE.match(r["txn_date"] or "")) or b.check_row(r):
+            continue
+        d = r["txn_date"]
+        lo = (date.fromisoformat(d) - timedelta(days=7)).isoformat()
+        opening = Decimal(r["balance_after"]) - Decimal(r["amount"])
+        if not any(lo <= kd <= d and kb == opening for kd, kb in known):
+            problems.append(f"pending {r['source_line_key']}: no line holds its opening balance {opening} "
+                            f"between {lo} and {d} (missing line?)")
     return problems, len(idx) + len(pend)
 
 
@@ -123,4 +129,7 @@ def main(entities):
 
 
 if __name__ == "__main__":
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
     main(sys.argv[1:])

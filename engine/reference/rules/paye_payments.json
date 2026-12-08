@@ -1,0 +1,30 @@
+{
+  "_about": "When and how an employer pays HMRC the PAYE tax, National Insurance and student loan it deducts. The ONLY copy; paye_payments.md explains it. A tax month runs 6th to 5th; month 01 = 6 April to 5 May.",
+  "monthly": {"due_day_electronic": 22, "due_day_cheque": 19, "due": "the 22nd of the next tax month (cheque must REACH HMRC by the 19th)"},
+  "quarterly": {
+    "quarters": [
+      {"from": "04-06", "to": "07-05", "due": "07-22", "ref_period": "03"},
+      {"from": "07-06", "to": "10-05", "due": "10-22", "ref_period": "06"},
+      {"from": "10-06", "to": "01-05", "due": "01-22", "ref_period": "09"},
+      {"from": "01-06", "to": "04-05", "due": "04-22", "ref_period": "12"}
+    ],
+    "returns_still_monthly": true,
+    "eligibility_average_monthly_under": 1500,
+    "eligibility_status": "UNVERIFIED: GOV.UK quarterly page did not load on 2026-11-22; confirm before advising anyone to switch"
+  },
+  "reference": {
+    "base_length": 13,
+    "full_length": 17,
+    "suffix": "last 2 digits of the tax year (year ending) + period: monthly = tax month 01-12; quarterly = month the quarter ends (03/06/09/12); annual = tax month employees were paid",
+    "suffix_needed": "only for early or late payments; on time the 13-character reference alone is enough"
+  },
+  "employment_allowance": {
+    "max_per_tax_year": 10500,
+    "offsets": "employer (secondary) Class 1 National Insurance only, until used up or the tax year ends",
+    "claim": "Employment Allowance indicator = Yes on the next EPS",
+    "detail": "payroll_year_end.md"
+  },
+  "source": "https://www.gov.uk/pay-paye-tax",
+  "checked": "2026-11-22",
+  "review_by": "2027-04-06"
+}

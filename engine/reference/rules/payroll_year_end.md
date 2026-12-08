@@ -17,7 +17,7 @@ For 2026/27 (6 April 2026 – 5 April 2027). Sources: [GOV.UK rates and threshol
 ## Each pay day
 - Send a Full Payment Submission (FPS) to HMRC **on or before** pay day.
 - Send an Employer Payment Summary (EPS) **by the 19th** of the following tax month when there's something to claim or nothing was paid (e.g. Employment Allowance, statutory pay recovery).
-- Pay HMRC **by the 22nd** of the next tax month if paying electronically (monthly), or the 22nd after the quarter if paying quarterly.
+- Pay HMRC **by the 22nd** of the next tax month if paying electronically (monthly), or the 22nd after the quarter if paying quarterly. Detail: `paye_payments.md`.
 - Pay pension contributions to the scheme by its due date.
 
 ## Year end

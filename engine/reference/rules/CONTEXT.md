@@ -10,6 +10,7 @@ Numbers that a script uses live in a `.json` beside the `.md` (the only copy); t
 | `accounts_contents.md` | What micro-entity (FRS 105) accounts contain; Companies House deadlines and late-filing penalties | written (2026-11-10) |
 | `cic34_contents.md` | The community interest report: each section and what it must say | written (2026-11-10) |
 | `confirmation_statement.md` | What it confirms (officers, PSCs, shares/guarantee, SIC, registered office), fee, deadline | written (2026-11-10) |
+| `paye_payments.md` + `.json` | When and how to pay HMRC for wages: monthly vs quarterly, the 22nd, payment reference, Employment Allowance effect on the bill | written (2026-11-22); quarterly threshold unverified |
 | `payroll_year_end.md` | RTI each payday, EPS, P60 by 31 May, auto-enrolment duties, Employment Allowance | written (2026-11-10) |
 | `vat.md` + `.json` | Registration and cancel thresholds, rates, MTD returns and deadlines, schemes | written (2026-11-10); VAT coding in the engine not built yet |
 

@@ -54,6 +54,8 @@ Then follow `engine/stages/50_year_end/CONTEXT.md` steps 2 to 6. Two rules matte
 
 Run `engine/scripts/fetch_prior_year.py` (step 7 of `50_year_end`). If your sandbox can't reach Companies House, it says so: ask the user to upload last year's filed accounts (the PDF from the Companies House filing history), and record the figures in `inputs.json` → `prior_year` with that document as the source. Never work out opening balances as a balancing figure.
 
+Then explain each opening balance (debtors, creditors, accruals, director's loan) as `50_year_end` step 7 says: match it to this year's lines first, then ask the director. If an accountant prepared last year, their closing trial balance is a **helpful optional** extra: ask once, never insist, never call it a priority, and use it only to split last year's totals. A balance nobody can explain is carried forward as filed and listed for the director; it never stops the work.
+
 ## 6. Draft — agent runs the scripts, director decides
 
 Follow `50_year_end` steps 8 and 9 exactly: the director decides every judgement call, then `build_tb.py` and `build_accounts.py` run with `--write`. Every FAIL is fixed, never worked around.
